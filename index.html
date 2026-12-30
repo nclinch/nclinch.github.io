@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="author" content="Neil Clinch" />
+  <meta name="description" content="Open-source projects, PowerShell utilities, Rust terminal tools, and interactive web apps by Neil Clinch (@nclinch)." />
+  <title>Neil Clinch (@nclinch) — Open-Source Projects</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230d111a'/%3E%3Cpath d='M8 11l6 5-6 5' fill='none' stroke='%23f59e0b' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cline x1='16' y1='21' x2='24' y2='21' stroke='%2338bdf8' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <!-- Sticky Navigation -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top">
+        <span class="brand-mark">&gt;_</span>
+        <span class="brand-name">Neil Clinch</span>
+        <span class="brand-handle">@nclinch</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#featured">Featured</a>
+        <a href="#repositories">All Repos</a>
+        <a href="https://github.com/nclinch" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        <button type="button" class="theme-toggle" id="btnThemeToggle" title="Switch light/dark theme" aria-label="Toggle color theme">
+          <span id="themeIcon">☀️</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-inner">
+        <div class="hero-profile">
+          <img
+            class="hero-avatar"
+            id="profileAvatar"
+            src="https://avatars.githubusercontent.com/u/12799266?v=4"
+            alt="Neil Clinch avatar"
+            width="96"
+            height="96"
+          />
+          <div class="hero-copy">
+            <div class="hero-kicker">
+              <span class="live-pulse" aria-hidden="true"></span>
+              <span id="profileLocation">St. Louis, MO</span>
+              <span class="sep">·</span>
+              <span>Open-Source Developer</span>
+            </div>
+            <h1>Building practical tools for Windows, PowerShell, Rust &amp; the Web.</h1>
+            <p class="hero-sub">
+              A showcase of public repositories and releases by <strong>Neil Clinch</strong>—from a zero-dependency browser Z-Machine interpreter with live 3D auto-mapping to a standalone Rust PowerShell TUI IDE and Windows automation utilities.
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#featured">Explore Projects</a>
+              <a class="btn btn-secondary" href="https://github.com/nclinch?tab=repositories" target="_blank" rel="noopener noreferrer">
+                View on GitHub ↗
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Live Stats Strip -->
+        <div class="stats-grid" aria-label="GitHub repository summary">
+          <div class="stat-card">
+            <span class="stat-num" id="statRepoCount">4</span>
+            <span class="stat-lbl">Public Projects</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-num" id="statReleaseCount">4</span>
+            <span class="stat-lbl">Published Releases</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-num" id="statLangCount">3</span>
+            <span class="stat-lbl">Core Languages</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-num" id="statSyncStatus">Live</span>
+            <span class="stat-lbl" id="statSyncSub">Synced with GitHub</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Projects Section -->
+    <section class="section" id="featured">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-eyebrow">SPOTLIGHT</span>
+            <h2>Featured Projects</h2>
+          </div>
+          <p class="section-desc">Curated highlights with live GitHub release tags, quick-start commands, and direct downloads.</p>
+        </div>
+
+        <div class="featured-grid" id="featuredGrid"></div>
+      </div>
+    </section>
+
+    <!-- Live All Public Repositories Explorer -->
+    <section class="section section-alt" id="repositories">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-eyebrow">LIVE GITHUB FEED</span>
+            <h2>All Public Repositories</h2>
+          </div>
+          <p class="section-desc">Automatically synced from <code>github.com/nclinch</code>—new public repos appear here automatically.</p>
+        </div>
+
+        <!-- Search, Language Filter & Sort Controls -->
+        <div class="repo-toolbar">
+          <div class="search-wrap">
+            <span class="search-icon" aria-hidden="true">🔍</span>
+            <input
+              type="search"
+              id="repoSearch"
+              placeholder="Filter repositories by name, description, or language..."
+              aria-label="Filter public repositories"
+            />
+          </div>
+          <div class="filter-pills" id="langFilterPills" role="group" aria-label="Filter by language"></div>
+          <select id="repoSort" class="sort-select" aria-label="Sort repositories">
+            <option value="pushed">Recently Updated</option>
+            <option value="stars">Most Stars</option>
+            <option value="name">Name (A–Z)</option>
+          </select>
+        </div>
+
+        <div class="repo-grid" id="allReposGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>Neil Clinch</strong> · Open-Source Projects hosted on GitHub Pages
+      </div>
+      <div class="footer-links">
+        <span class="sync-note" id="footerSyncNote">Powered by GitHub REST API</span>
+        <a href="https://github.com/nclinch" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://github.com/nclinch/nclinch.github.io" target="_blank" rel="noopener noreferrer">Site Source</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Project Quick-Start & Release Notes Modal -->
+  <div class="modal-backdrop hidden" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="modal-title-wrap">
+          <div class="modal-icon" id="modalIcon"></div>
+          <div>
+            <h3 id="modalTitle">Project</h3>
+            <div class="modal-meta" id="modalMeta"></div>
+          </div>
+        </div>
+        <button type="button" class="modal-close" id="btnModalClose" aria-label="Close details">✕</button>
+      </div>
+
+      <p class="modal-desc" id="modalDesc"></p>
+
+      <div class="modal-block">
+        <div class="modal-block-head">
+          <span>Highlights</span>
+        </div>
+        <ul class="modal-highlights" id="modalHighlights"></ul>
+      </div>
+
+      <div class="modal-block" id="modalQuickStartBlock">
+        <div class="modal-block-head">
+          <span>Quick Start</span>
+          <button type="button" class="copy-btn" id="btnCopyQuickStart">Copy</button>
+        </div>
+        <pre class="modal-code"><code id="modalQuickStart"></code></pre>
+      </div>
+
+      <div class="modal-block hidden" id="modalReleaseBlock">
+        <div class="modal-block-head">
+          <span id="modalReleaseHeading">Latest Release</span>
+          <span class="modal-release-date" id="modalReleaseDate"></span>
+        </div>
+        <div class="modal-release-notes" id="modalReleaseNotes"></div>
+      </div>
+
+      <div class="modal-actions">
+        <a class="btn btn-secondary" id="modalRepoLink" href="#" target="_blank" rel="noopener noreferrer">View Source ↗</a>
+        <a class="btn btn-primary" id="modalReleaseLink" href="#" target="_blank" rel="noopener noreferrer">Latest Release ⬇</a>
+      </div>
+    </div>
+  </div>
+
+  <script defer src="app.js"></script>
+</body>
+</html>
